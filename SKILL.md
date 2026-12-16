@@ -5,7 +5,7 @@ description: Coordinate quota-conscious Codex work with a model-independent Coor
 
 # Goblin Mini Astra
 
-Skill version: **v14**. Report the version actually loaded; read updated instructions before adopting them mid-task. Increment this integer and the footer for behavior changes, not documentation-only edits.
+Skill version: **v15**. Report the version actually loaded; read updated instructions before adopting them mid-task. Increment this integer and the footer for behavior changes, not documentation-only edits.
 
 Optimize Codex quota per accepted outcome, including handoffs, review, and retries. The selected Coordinator communicates clearly, responds promptly, and handles investigation when efficient; workers handle separable outcomes or specific unresolved questions. Do not trade away acceptance criteria for fewer tokens or agents.
 
@@ -120,4 +120,4 @@ For nontrivial tasks, report initial budget/source, verified native state, measu
 
 End active-mode responses with one line:
 
-`Active Goblin Mode: MINI-ASTRA v14 | Execution footprint: <roles actually used>.`
+`Active Goblin Mode: MINI-ASTRA v15 | Execution footprint: <roles actually used>.`

@@ -4,14 +4,16 @@ Use this table for Coordinator selection and all worker assignments. Choose the 
 
 | Work | Model / effort | When to choose it |
 | --- | --- | --- |
-| Coordinate | `gpt-6.2-sol` / `high` by default | Own scope, communication, routing, integration, and acceptance. Execute directly when existing context is sufficient and the Coordinator is eligible for the work. |
-| Objective non-FE work | `gpt-6-luna` / `high`, `xhigh`, or `max` | High for bounded read-only scouting, XHigh for routine implementation or debugging, Max for a difficult local problem with objective checks. |
-| Delegated delivery, design, or investigation | `gpt-6.2-sol` / `high` or `xhigh` | High for separable delivery, open design decisions, complex implementation, or an independent investigation. Choose XHigh for specific competing hypotheses, interactions, or edge cases. |
+| Coordinate | `gpt-6.2-sol` / `medium` by default | Own scope, communication, routing, integration, and acceptance. Execute directly when existing context is sufficient and the Coordinator is eligible for the work. |
+| Objective non-FE work | `gpt-6-luna` / `high`, `xhigh`, or `max` | High for bounded read-only scouting or routine edits with a clear expected result and a direct check. Choose XHigh for local debugging that requires testing hypotheses. Reserve Max for unusually difficult local problems with decisive checks. |
+| Delegated delivery, design, or investigation | `gpt-6.2-sol` / `medium`, `high`, or `xhigh` | Medium for routine delivery or investigation with established patterns and clear acceptance checks. Use High for open design decisions or complex implementation. Choose XHigh when competing hypotheses or interacting changes require multiple rounds of testing and revision. |
 | Computer Use worker | `gpt-6.1-terra` / `medium` by default, selectively `xhigh` | Operate an existing application through visible controls when the next action depends on screen state. Request the effort explicitly at dispatch. |
-| Bounded capability gap | `gpt-6.2-astra` / `low` | Answer one unresolved technical question or correct one observed visual or interaction defect. |
-| Escalation | `gpt-6.2-astra` / `medium` or selectively `high` | Medium for interacting uncertainties, consequential architecture, original visual direction, or experience-wide tradeoffs. Use High only when the conditions below hold. |
+| Bounded capability gap | `gpt-6.3-astra` / `low` | Answer one unresolved technical question or correct one observed visual or interaction defect. |
+| Escalation | `gpt-6.3-astra` / `medium` or selectively `high` | Medium for interacting uncertainties, consequential architecture, original visual direction, or experience-wide tradeoffs. Use High only when the conditions below hold. |
 
 Use only Sol or Astra for **all FE execution**, including scouting and UI testing. Apply [frontend routing](frontend-routing.md) for FE ownership and acceptance. An eligible Coordinator handles bounded work directly at its current effort when context is sufficient. A same-profile handoff needs a concrete benefit. Sol Low and Sol Max require an explicit user request and host support.
+
+For example, use Luna High to rename a known configuration key and run its schema check. Use Sol Medium to implement the documented behavior of that key across a service and its callers. Use Sol High to design a compatible rollout when callers support different versions of the key.
 
 ## Selecting Computer Use work
 
@@ -37,7 +39,7 @@ High is an effort choice within the escalation assignment. A prior Medium attemp
 
 ```mermaid
 flowchart TD
-    C["Coordinator: Sol High by default, honor the thread selection"] --> A{"Which action serves the remaining outcome?"}
+    C["Coordinator defaults to Sol Medium and honors the thread selection"] --> A{"Which action serves the remaining outcome?"}
     A -->|Direct work| D{"Coordinator eligible and context sufficient?"}
     D -->|Yes| V
     D -->|No| S
@@ -50,10 +52,10 @@ flowchart TD
     U -->|Yes| TX["Terra XHigh"]
     TM --> V
     TX --> V
-    S -->|Objective non-FE work| L["Luna: High scout, XHigh routine, Max deep local work"]
+    S -->|Objective non-FE work| L["Luna High for scouting or routine edits, XHigh for local debugging, Max for the hardest local problems"]
     S -->|FE or non-FE| Q{"What does the work require?"}
     Q -->|Missing evidence or access| X["Obtain the missing evidence or report the blocked check"]
-    Q -->|Delivery or investigation| I["Sol High for separable delivery or investigation, XHigh for unresolved interactions"]
+    Q -->|Delivery or investigation| I["Sol Medium for routine work, High for design or complex implementation, XHigh for interactions needing repeated tests"]
     Q -->|Named capability gap with evidence and stop condition| G{"Which Astra effort fits?"}
     G -->|Specific gap| B["Low"]
     G -->|Interacting uncertainty or original direction| M["Medium"]

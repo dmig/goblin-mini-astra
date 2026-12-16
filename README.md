@@ -1,12 +1,26 @@
-# Goblin Mini Astra v14
+# Goblin Mini Astra v15
 
-Goblin Mini Astra helps Codex conserve quota by keeping work with the Coordinator when it has enough context and delegating when a worker can improve the outcome. The recommended Coordinator is **GPT-6.2 Sol High**. Select it in Codex or keep the model you already use.
+Goblin Mini Astra helps Codex conserve quota by keeping work with the Coordinator when it has enough context and delegating when a worker can improve the outcome. The recommended Coordinator is **GPT-6.2 Sol Medium**. Select it in Codex or keep the model and effort you already use.
 
 <a id="routing-diagram"></a>
 
-![Goblin Mini Astra v14 routing from the Sol High Coordinator to direct work or a Terra, Luna, Sol, or Astra worker](assets/goblin-mini-astra-v14-routing.png)
+```mermaid
+flowchart TD
+    C["Coordinator<br/>GPT-6.2 Sol Medium"]
+    C --> D["Work directly<br/>when eligible and<br/>context is sufficient"]
+    C --> W["Delegate an outcome<br/>or a specific question"]
+    W --> T["GPT-6.1 Terra<br/>Medium for routine<br/>app operation"]
+    W --> L["GPT-6 Luna<br/>High for routine<br/>non-frontend edits"]
+    W --> S["GPT-6.2 Sol<br/>Medium for routine<br/>delivery and investigation"]
+    W --> A["GPT-6.3 Astra<br/>Low, Medium or High<br/>for escalation"]
+    D & T & L & S & A --> V["Coordinator integrates<br/>and verifies"]
+    style T fill:#e0f5f1,stroke:#087e76,color:#104942
+    style L fill:#eeedff,stroke:#5955b5,color:#34316f
+    style S fill:#e5f1ff,stroke:#1668bf,color:#103e79
+    style A fill:#fff3d6,stroke:#bd7400,color:#704000
+```
 
-[View detailed routing](references/model-profiles.md#routing-diagram)
+Only Sol and Astra handle frontend work, including UI testing. [See the effort choices and detailed routing](references/model-profiles.md).
 
 ## Quick start
 
@@ -30,7 +44,7 @@ The skill stays active for follow-ups in that task until you stop it or select a
 <details>
 <summary>Reload in an existing thread</summary>
 
-After updating the installed skill, paste this into the thread. To use the recommended Coordinator, first select GPT-6.2 Sol with High reasoning effort in the host.
+After updating the installed skill, paste this into the thread. To use the recommended Coordinator, first select GPT-6.2 Sol with Medium reasoning effort in the host.
 
 ```text
 $goblin-mini-astra
@@ -63,7 +77,7 @@ A numeric budget requests native setup where the host supports it. The Coordinat
 - [GPT Pro consultation](references/pro-decision-gate.md) describes when to request an explicitly authorized decision or audit.
 - [Budget helper tests](tests/test_budget.py) use isolated settings. Run them from the repository root with `python -B -m unittest discover -s tests -v`.
 
-Derived from [Goblin Mini Pro](https://github.com/abangkis/goblin-mini-pro). Quota savings for this workflow remain unmeasured.
+Derived from [Goblin Mini Pro](https://github.com/abangkis/goblin-mini-pro). The routing recommendations draw on OpenAI’s [Codex model guidance](https://learn.chatgpt.com/docs/models) and [model selection guide](https://developers.openai.com/api/docs/guides/model-selection). Quota savings for this workflow remain unmeasured.
 
 ## License
 
